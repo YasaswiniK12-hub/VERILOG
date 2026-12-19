@@ -1,0 +1,86 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000021cd4f4bc80 .scope module, "Encoder_tb" "Encoder_tb" 2 2;
+ .timescale 0 0;
+v0000021cd4f46e00_0 .var "d0", 0 0;
+v0000021cd4f46ea0_0 .var "d1", 0 0;
+v0000021cd4f46f40_0 .var "d2", 0 0;
+v0000021cd4f46fe0_0 .var "d3", 0 0;
+v0000021cd5113e20_0 .net "y0", 0 0, L_0000021cd5115e20;  1 drivers
+v0000021cd5113ec0_0 .net "y1", 0 0, L_0000021cd5113f60;  1 drivers
+S_0000021cd4f4be10 .scope module, "e" "Encoder" 2 5, 3 1 0, S_0000021cd4f4bc80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "d3";
+    .port_info 1 /INPUT 1 "d2";
+    .port_info 2 /INPUT 1 "d1";
+    .port_info 3 /INPUT 1 "d0";
+    .port_info 4 /OUTPUT 1 "y1";
+    .port_info 5 /OUTPUT 1 "y0";
+L_0000021cd5115e20 .functor OR 1, v0000021cd4f46ea0_0, v0000021cd4f46fe0_0, C4<0>, C4<0>;
+L_0000021cd5113f60 .functor OR 1, v0000021cd4f46f40_0, v0000021cd4f46fe0_0, C4<0>, C4<0>;
+v0000021cd4f474a0_0 .net "d0", 0 0, v0000021cd4f46e00_0;  1 drivers
+v0000021cd4f47280_0 .net "d1", 0 0, v0000021cd4f46ea0_0;  1 drivers
+v0000021cd4f4b9f0_0 .net "d2", 0 0, v0000021cd4f46f40_0;  1 drivers
+v0000021cd4f46c20_0 .net "d3", 0 0, v0000021cd4f46fe0_0;  1 drivers
+v0000021cd4f46cc0_0 .net "y0", 0 0, L_0000021cd5115e20;  alias, 1 drivers
+v0000021cd4f46d60_0 .net "y1", 0 0, L_0000021cd5113f60;  alias, 1 drivers
+    .scope S_0000021cd4f4bc80;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46fe0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46f40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46ea0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021cd4f46e00_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46fe0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46f40_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021cd4f46ea0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46e00_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46fe0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021cd4f46f40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46ea0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46e00_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000021cd4f46fe0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46f40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46ea0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000021cd4f46e00_0, 0, 1;
+    %delay 5, 0;
+    %vpi_call 2 13 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0000021cd4f4bc80;
+T_1 ;
+    %vpi_call 2 16 "$dumpfile", "Encoder_tb.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "Encoder_tb.v";
+    "./Encoder.v";

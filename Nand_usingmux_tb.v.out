@@ -1,0 +1,79 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000258f10ab490 .scope module, "Nand_usingmux_tb" "Nand_usingmux_tb" 2 2;
+ .timescale 0 0;
+v00000258f10f31a0_0 .var "a", 0 0;
+v00000258f10f32e0_0 .var "b", 0 0;
+v00000258f10f39c0_0 .net "y", 0 0, L_00000258f10f41f0;  1 drivers
+S_00000258f10ad0c0 .scope module, "n" "Nand_usingmux" 2 5, 3 2 0, S_00000258f10ab490;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "y";
+L_00000258f10f6380 .functor NOT 1, v00000258f10f32e0_0, C4<0>, C4<0>, C4<0>;
+v00000258f10c28e0_0 .net "a", 0 0, v00000258f10f31a0_0;  1 drivers
+v00000258f10c2980_0 .net "b", 0 0, v00000258f10f32e0_0;  1 drivers
+v00000258f10c2a20_0 .net "w1", 0 0, L_00000258f10f6380;  1 drivers
+v00000258f10c2ac0_0 .net "y", 0 0, L_00000258f10f41f0;  alias, 1 drivers
+S_00000258f10ad250 .scope module, "m" "Mux" 3 5, 4 1 0, S_00000258f10ad0c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "y";
+L_00000258f10c2b60 .functor NOT 1, v00000258f10f31a0_0, C4<0>, C4<0>, C4<0>;
+L_00000258f113c028 .functor BUFT 1, C4<1>, C4<0>, C4<0>, C4<0>;
+L_00000258f10abdb0 .functor AND 1, L_00000258f113c028, L_00000258f10c2b60, C4<1>, C4<1>;
+L_00000258f10abe20 .functor AND 1, L_00000258f10f6380, v00000258f10f31a0_0, C4<1>, C4<1>;
+L_00000258f10f41f0 .functor OR 1, L_00000258f10abdb0, L_00000258f10abe20, C4<0>, C4<0>;
+v00000258f10c2de0_0 .net "a", 0 0, L_00000258f113c028;  1 drivers
+v00000258f10c3000_0 .net "b", 0 0, L_00000258f10f6380;  alias, 1 drivers
+v00000258f10ab620_0 .net "s", 0 0, v00000258f10f31a0_0;  alias, 1 drivers
+v00000258f10ad3e0_0 .net "w1", 0 0, L_00000258f10c2b60;  1 drivers
+v00000258f10ad480_0 .net "w2", 0 0, L_00000258f10abdb0;  1 drivers
+v00000258f10c27a0_0 .net "w3", 0 0, L_00000258f10abe20;  1 drivers
+v00000258f10c2840_0 .net "y", 0 0, L_00000258f10f41f0;  alias, 1 drivers
+    .scope S_00000258f10ab490;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000258f10f31a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000258f10f32e0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000258f10f31a0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000258f10f32e0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000258f10f31a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000258f10f32e0_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000258f10f31a0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000258f10f32e0_0, 0, 1;
+    %vpi_call 2 11 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_00000258f10ab490;
+T_1 ;
+    %vpi_call 2 14 "$dumpfile", "Nand_usingmux_tb.vcd" {0 0 0};
+    %vpi_call 2 15 "$dumpvars" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "Nand_usingmux_tb.v";
+    "./Nand_usingmux.v";
+    "./Mux.v";

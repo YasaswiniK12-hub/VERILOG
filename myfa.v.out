@@ -1,0 +1,58 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000261de2e5850 .scope module, "myfa" "myfa" 2 2;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "c";
+    .port_info 3 /OUTPUT 1 "s";
+    .port_info 4 /OUTPUT 1 "co";
+L_00000261de2e2850 .functor OR 1, L_00000261de2e26e0, L_00000261de297530, C4<0>, C4<0>;
+o00000261de2e6f98 .functor BUFZ 1, C4<z>; HiZ drive
+v00000261de29bd30_0 .net "a", 0 0, o00000261de2e6f98;  0 drivers
+o00000261de2e6fc8 .functor BUFZ 1, C4<z>; HiZ drive
+v00000261de29bdd0_0 .net "b", 0 0, o00000261de2e6fc8;  0 drivers
+o00000261de2e7118 .functor BUFZ 1, C4<z>; HiZ drive
+v00000261de29be70_0 .net "c", 0 0, o00000261de2e7118;  0 drivers
+v00000261de29bf10_0 .net "co", 0 0, L_00000261de2e2850;  1 drivers
+v00000261de2e1750_0 .net "s", 0 0, L_00000261de2e27e0;  1 drivers
+v00000261de2e2470_0 .net "w1", 0 0, L_00000261de2e2670;  1 drivers
+v00000261de2e2150_0 .net "w2", 0 0, L_00000261de297530;  1 drivers
+v00000261de2e2010_0 .net "w3", 0 0, L_00000261de2e26e0;  1 drivers
+S_00000261de2e59e0 .scope module, "h" "myha" 2 6, 3 1 0, S_00000261de2e5850;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "c";
+L_00000261de297530 .functor AND 1, o00000261de2e6f98, o00000261de2e6fc8, C4<1>, C4<1>;
+L_00000261de2e2670 .functor XOR 1, o00000261de2e6f98, o00000261de2e6fc8, C4<0>, C4<0>;
+v00000261de2970f0_0 .net "a", 0 0, o00000261de2e6f98;  alias, 0 drivers
+v00000261de296e90_0 .net "b", 0 0, o00000261de2e6fc8;  alias, 0 drivers
+v00000261de297310_0 .net "c", 0 0, L_00000261de297530;  alias, 1 drivers
+v00000261de29b880_0 .net "s", 0 0, L_00000261de2e2670;  alias, 1 drivers
+S_00000261de29b920 .scope module, "h1" "myha" 2 7, 3 1 0, S_00000261de2e5850;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "c";
+L_00000261de2e26e0 .functor AND 1, L_00000261de2e2670, o00000261de2e7118, C4<1>, C4<1>;
+L_00000261de2e27e0 .functor XOR 1, L_00000261de2e2670, o00000261de2e7118, C4<0>, C4<0>;
+v00000261de29bab0_0 .net "a", 0 0, L_00000261de2e2670;  alias, 1 drivers
+v00000261de29bb50_0 .net "b", 0 0, o00000261de2e7118;  alias, 0 drivers
+v00000261de29bbf0_0 .net "c", 0 0, L_00000261de2e26e0;  alias, 1 drivers
+v00000261de29bc90_0 .net "s", 0 0, L_00000261de2e27e0;  alias, 1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "myfa.v";
+    "./myha.v";

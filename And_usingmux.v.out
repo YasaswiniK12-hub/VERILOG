@@ -1,0 +1,46 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001e7fddd5d90 .scope module, "And_usingmux" "And_usingmux" 2 2;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "y";
+o000001e7fddd7038 .functor BUFZ 1, C4<z>; HiZ drive
+v000001e7fddd0e50_0 .net "a", 0 0, o000001e7fddd7038;  0 drivers
+o000001e7fddd7008 .functor BUFZ 1, C4<z>; HiZ drive
+v000001e7fddd0ef0_0 .net "b", 0 0, o000001e7fddd7008;  0 drivers
+o000001e7fddd71e8 .functor BUFZ 1, C4<z>; HiZ drive
+v000001e7fddd0f90_0 .net "s", 0 0, o000001e7fddd71e8;  0 drivers
+v000001e7fddd1030_0 .net "y", 0 0, L_000001e7fddd11b0;  1 drivers
+S_000001e7fddd5f20 .scope module, "m" "Mux" 2 3, 3 1 0, S_000001e7fddd5d90;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "y";
+L_000001e7fdd87530 .functor NOT 1, o000001e7fddd7038, C4<0>, C4<0>, C4<0>;
+L_000001e7fde1f848 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+L_000001e7fddd10d0 .functor AND 1, L_000001e7fde1f848, L_000001e7fdd87530, C4<1>, C4<1>;
+L_000001e7fddd1140 .functor AND 1, o000001e7fddd7008, o000001e7fddd7038, C4<1>, C4<1>;
+L_000001e7fddd11b0 .functor OR 1, L_000001e7fddd10d0, L_000001e7fddd1140, C4<0>, C4<0>;
+v000001e7fdd870f0_0 .net "a", 0 0, L_000001e7fde1f848;  1 drivers
+v000001e7fdd86e90_0 .net "b", 0 0, o000001e7fddd7008;  alias, 0 drivers
+v000001e7fdd87310_0 .net "s", 0 0, o000001e7fddd7038;  alias, 0 drivers
+v000001e7fddd60b0_0 .net "w1", 0 0, L_000001e7fdd87530;  1 drivers
+v000001e7fddd6150_0 .net "w2", 0 0, L_000001e7fddd10d0;  1 drivers
+v000001e7fdd8be60_0 .net "w3", 0 0, L_000001e7fddd1140;  1 drivers
+v000001e7fdd8bf00_0 .net "y", 0 0, L_000001e7fddd11b0;  alias, 1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "And_usingmux.v";
+    "./Mux.v";

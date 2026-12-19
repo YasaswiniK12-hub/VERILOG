@@ -1,0 +1,62 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000026cb68a5b50 .scope module, "myfs" "myfs" 2 2;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "bin";
+    .port_info 3 /OUTPUT 1 "d";
+    .port_info 4 /OUTPUT 1 "bo";
+L_0000026cb68a4410 .functor OR 1, L_0000026cb68a43a0, L_0000026cb68a41c0, C4<0>, C4<0>;
+o0000026cb68a6fb8 .functor BUFZ 1, C4<z>; HiZ drive
+v0000026cb68a3840_0 .net "a", 0 0, o0000026cb68a6fb8;  0 drivers
+o0000026cb68a6fe8 .functor BUFZ 1, C4<z>; HiZ drive
+v0000026cb68a3340_0 .net "b", 0 0, o0000026cb68a6fe8;  0 drivers
+o0000026cb68a7168 .functor BUFZ 1, C4<z>; HiZ drive
+v0000026cb68a3ac0_0 .net "bin", 0 0, o0000026cb68a7168;  0 drivers
+v0000026cb68a37a0_0 .net "bo", 0 0, L_0000026cb68a4410;  1 drivers
+v0000026cb68a3f20_0 .net "d", 0 0, L_0000026cb68a4230;  1 drivers
+v0000026cb68a4100_0 .net "w1", 0 0, L_0000026cb6857530;  1 drivers
+v0000026cb68a4060_0 .net "w2", 0 0, L_0000026cb68a41c0;  1 drivers
+v0000026cb68a3700_0 .net "w3", 0 0, L_0000026cb68a43a0;  1 drivers
+S_0000026cb68a5ce0 .scope module, "m" "myhs" 2 4, 3 1 0, S_0000026cb68a5b50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "d";
+    .port_info 3 /OUTPUT 1 "bo";
+L_0000026cb6857530 .functor XOR 1, o0000026cb68a6fb8, o0000026cb68a6fe8, C4<0>, C4<0>;
+L_0000026cb685bf50 .functor NOT 1, o0000026cb68a6fb8, C4<0>, C4<0>, C4<0>;
+L_0000026cb68a41c0 .functor AND 1, L_0000026cb685bf50, o0000026cb68a6fe8, C4<1>, C4<1>;
+v0000026cb68570f0_0 .net "a", 0 0, o0000026cb68a6fb8;  alias, 0 drivers
+v0000026cb6856e90_0 .net "b", 0 0, o0000026cb68a6fe8;  alias, 0 drivers
+v0000026cb6857310_0 .net "bo", 0 0, L_0000026cb68a41c0;  alias, 1 drivers
+v0000026cb685bc80_0 .net "d", 0 0, L_0000026cb6857530;  alias, 1 drivers
+v0000026cb685bd20_0 .net "w", 0 0, L_0000026cb685bf50;  1 drivers
+S_0000026cb685bdc0 .scope module, "m1" "myhs" 2 5, 3 1 0, S_0000026cb68a5b50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "d";
+    .port_info 3 /OUTPUT 1 "bo";
+L_0000026cb68a4230 .functor XOR 1, L_0000026cb6857530, o0000026cb68a7168, C4<0>, C4<0>;
+L_0000026cb68a4330 .functor NOT 1, L_0000026cb6857530, C4<0>, C4<0>, C4<0>;
+L_0000026cb68a43a0 .functor AND 1, L_0000026cb68a4330, o0000026cb68a7168, C4<1>, C4<1>;
+v0000026cb68a2e90_0 .net "a", 0 0, L_0000026cb6857530;  alias, 1 drivers
+v0000026cb68a2f30_0 .net "b", 0 0, o0000026cb68a7168;  alias, 0 drivers
+v0000026cb68a2fd0_0 .net "bo", 0 0, L_0000026cb68a43a0;  alias, 1 drivers
+v0000026cb68a3070_0 .net "d", 0 0, L_0000026cb68a4230;  alias, 1 drivers
+v0000026cb68a3110_0 .net "w", 0 0, L_0000026cb68a4330;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "myfs.v";
+    "./myhs.v";

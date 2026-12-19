@@ -1,0 +1,52 @@
+$date
+	Mon Feb 03 13:18:40 2025
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module Encoder_tb $end
+$var wire 1 ! y1 $end
+$var wire 1 " y0 $end
+$var reg 1 # d0 $end
+$var reg 1 $ d1 $end
+$var reg 1 % d2 $end
+$var reg 1 & d3 $end
+$scope module e $end
+$var wire 1 # d0 $end
+$var wire 1 $ d1 $end
+$var wire 1 % d2 $end
+$var wire 1 & d3 $end
+$var wire 1 " y0 $end
+$var wire 1 ! y1 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0&
+0%
+0$
+1#
+0"
+0!
+$end
+#5
+1"
+0#
+1$
+#10
+0"
+1!
+0$
+1%
+#15
+1"
+0%
+1&
+#20

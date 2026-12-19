@@ -1,0 +1,30 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000261373a6be0 .scope module, "Demux" "Demux" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "s";
+    .port_info 2 /OUTPUT 1 "y1";
+    .port_info 3 /OUTPUT 1 "y2";
+o0000026137466888 .functor BUFZ 1, C4<z>; HiZ drive
+L_00000261373a7570 .functor NOT 1, o0000026137466888, C4<0>, C4<0>, C4<0>;
+o0000026137466858 .functor BUFZ 1, C4<z>; HiZ drive
+L_00000261373ad850 .functor AND 1, L_00000261373a7570, o0000026137466858, C4<1>, C4<1>;
+L_00000261373ad8c0 .functor AND 1, o0000026137466888, o0000026137466858, C4<1>, C4<1>;
+v00000261373a7130_0 .net "a", 0 0, o0000026137466858;  0 drivers
+v00000261373a7350_0 .net "s", 0 0, o0000026137466888;  0 drivers
+v00000261373a6d70_0 .net "w", 0 0, L_00000261373a7570;  1 drivers
+v00000261373a6e10_0 .net "y1", 0 0, L_00000261373ad850;  1 drivers
+v00000261373a6eb0_0 .net "y2", 0 0, L_00000261373ad8c0;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Demux.v";

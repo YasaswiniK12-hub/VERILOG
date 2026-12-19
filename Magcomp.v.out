@@ -1,0 +1,35 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000002cad9666cf0 .scope module, "Magcomp" "Magcomp" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "gt";
+    .port_info 3 /OUTPUT 1 "et";
+    .port_info 4 /OUTPUT 1 "lt";
+o000002cad96b6fa8 .functor BUFZ 1, C4<z>; HiZ drive
+L_000002cad9667680 .functor NOT 1, o000002cad96b6fa8, C4<0>, C4<0>, C4<0>;
+o000002cad96b6fd8 .functor BUFZ 1, C4<z>; HiZ drive
+L_000002cad966d6a0 .functor NOT 1, o000002cad96b6fd8, C4<0>, C4<0>, C4<0>;
+L_000002cad966d710 .functor AND 1, o000002cad96b6fa8, L_000002cad966d6a0, C4<1>, C4<1>;
+L_000002cad966d780 .functor AND 1, L_000002cad9667680, o000002cad96b6fd8, C4<1>, C4<1>;
+L_000002cad966d7f0 .functor XNOR 1, L_000002cad966d710, L_000002cad966d780, C4<0>, C4<0>;
+v000002cad9667240_0 .net "a", 0 0, o000002cad96b6fa8;  0 drivers
+v000002cad9667460_0 .net "b", 0 0, o000002cad96b6fd8;  0 drivers
+v000002cad9666e80_0 .net "et", 0 0, L_000002cad966d7f0;  1 drivers
+v000002cad9666f20_0 .net "gt", 0 0, L_000002cad966d710;  1 drivers
+v000002cad9666fc0_0 .net "lt", 0 0, L_000002cad966d780;  1 drivers
+v000002cad966d560_0 .net "n1", 0 0, L_000002cad9667680;  1 drivers
+v000002cad966d600_0 .net "n2", 0 0, L_000002cad966d6a0;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Magcomp.v";

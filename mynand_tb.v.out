@@ -1,0 +1,59 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000188361e80e0 .scope module, "mynand_tb" "mynand_tb" 2 2;
+ .timescale 0 0;
+v0000018836125190_0 .var "a", 0 0;
+v0000018836125230_0 .var "b", 0 0;
+v00000188361252d0_0 .net "c", 0 0, L_00000188361e7530;  1 drivers
+S_0000018836125000 .scope module, "m" "mynand" 2 5, 3 1 0, S_00000188361e80e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "c";
+L_00000188361e7530 .functor NAND 1, v0000018836125190_0, v0000018836125230_0, C4<1>, C4<1>;
+v00000188361e70f0_0 .net "a", 0 0, v0000018836125190_0;  1 drivers
+v00000188361e6e90_0 .net "b", 0 0, v0000018836125230_0;  1 drivers
+v00000188361e7310_0 .net "c", 0 0, L_00000188361e7530;  alias, 1 drivers
+    .scope S_00000188361e80e0;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000018836125190_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000018836125230_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000018836125190_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000018836125230_0, 0, 1;
+    %delay 50, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000018836125190_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000018836125230_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000018836125190_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000018836125230_0, 0, 1;
+    %vpi_call 2 12 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_00000188361e80e0;
+T_1 ;
+    %vpi_call 2 16 "$dumpfile", "mynand_tb.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "mynand_tb.v";
+    "./mynand.v";
